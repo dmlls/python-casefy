@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,9 +19,19 @@ jobs:
       uses: ammaraskar/sphinx-action@master # https://github.com/ammaraskar/sphinx-action
       with:
         docs-folder: docs
-    - name: Deploy to GitHub Pages
-      uses: peaceiris/actions-gh-pages@v4 # https://github.com/peaceiris/actions-gh-pages
+    - name: Upload static files as artifact
+      uses: actions/upload-pages-artifact@v3
       with:
-        deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
-        publish_dir: docs/build/html
-        force_orphan: true
+        path: docs/build/html/
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+

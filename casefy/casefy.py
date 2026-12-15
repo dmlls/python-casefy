@@ -181,12 +181,12 @@ def sentencecase(string: str) -> str:
     """
     if not string:
         return ""
-    # Add space between separators and numbers
-    string = " ".join(s for s in re.split(r"([\W_\d])", string) if s)
-    # Remove separators (except numbers)
-    string = " ".join(re.sub(r"[\W_]", " ", string).split())
-    # Manage capital letters
-    return re.sub(r"([A-Z])", r" \1", string).capitalize()
+    # Split into words the same way snakecase() does, so that a leading
+    # capital does not produce a leading space (``"FooBar"`` used to
+    # become ``" foo bar"``) and all-uppercase input is not split into
+    # single letters (``"HELLO_WORLD"`` used to become
+    # ``" h e l l o  w o r l d"``).
+    return " ".join(word for word in snakecase(string).split("_") if word).capitalize()
 
 
 def titlecase(string: str) -> str:

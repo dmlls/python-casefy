@@ -181,11 +181,7 @@ def sentencecase(string: str) -> str:
     """
     if not string:
         return ""
-    # Split into words the same way snakecase() does, so that a leading
-    # capital does not produce a leading space (``"FooBar"`` used to
-    # become ``" foo bar"``) and all-uppercase input is not split into
-    # single letters (``"HELLO_WORLD"`` used to become
-    # ``" h e l l o  w o r l d"``).
+    # Convert to snake_case and remove the underscores.
     return " ".join(word for word in snakecase(string).split("_") if word).capitalize()
 
 

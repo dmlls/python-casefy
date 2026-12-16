@@ -160,6 +160,10 @@ def main():
     assert "Foo bar" == casefy.sentencecase("foo.bar")
     assert "Bar baz" == casefy.sentencecase("_bar_baz")
     assert "Bar baz" == casefy.sentencecase(".bar_baz")
+    assert "Foo bar" == casefy.sentencecase("FooBar")
+    assert "Hello world" == casefy.sentencecase("HELLO_WORLD")
+    assert "Hello world" == casefy.sentencecase("HELLO WORLD")
+    assert "Foo 2 bar" == casefy.sentencecase("Foo2Bar")
     assert "" == casefy.sentencecase("")
     assert "" == casefy.sentencecase(None)
 
@@ -171,6 +175,7 @@ def main():
     assert "Foo Bar" == casefy.titlecase("foo-bar")
     assert "Foo Bar" == casefy.titlecase("foo.bar")
     assert "Bar Baz" == casefy.titlecase("_bar_baz")
+    assert "Hello World" == casefy.titlecase("HELLO_WORLD")
     assert "Bar Baz" == casefy.titlecase(".bar_baz")
     assert "" == casefy.titlecase("")
     assert "" == casefy.titlecase(None)

@@ -181,7 +181,7 @@ def sentencecase(string: str) -> str:
     """
     if not string:
         return ""
-    # Convert to snake_case and remove the underscores.
+    # Convert to snake_case and remove underscores.
     return " ".join(word for word in snakecase(string).split("_") if word).capitalize()
 
 

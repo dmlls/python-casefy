@@ -149,6 +149,9 @@ def main():
     assert "foo|bar|ids|v2" == casefy.separatorcase(
         "FooBarIDsV2", separator="|", keep_together=["IDs", "V2"]
     )
+    assert "foo/" == casefy.separatorcase("foo_", separator="/")
+    assert "/foo/" == casefy.separatorcase("_foo_", separator="/")
+    assert "foo#!" == casefy.separatorcase("foo.", separator="#!")
     assert "" == casefy.separatorcase("", separator="")
     assert "" == casefy.separatorcase(None, separator="")
 
@@ -160,6 +163,10 @@ def main():
     assert "Foo bar" == casefy.sentencecase("foo.bar")
     assert "Bar baz" == casefy.sentencecase("_bar_baz")
     assert "Bar baz" == casefy.sentencecase(".bar_baz")
+    assert "Foo bar" == casefy.sentencecase("FooBar")
+    assert "Hello world" == casefy.sentencecase("HELLO_WORLD")
+    assert "Hello world" == casefy.sentencecase("HELLO WORLD")
+    assert "Foo 2 bar" == casefy.sentencecase("Foo2Bar")
     assert "" == casefy.sentencecase("")
     assert "" == casefy.sentencecase(None)
 
@@ -171,6 +178,7 @@ def main():
     assert "Foo Bar" == casefy.titlecase("foo-bar")
     assert "Foo Bar" == casefy.titlecase("foo.bar")
     assert "Bar Baz" == casefy.titlecase("_bar_baz")
+    assert "Hello World" == casefy.titlecase("HELLO_WORLD")
     assert "Bar Baz" == casefy.titlecase(".bar_baz")
     assert "" == casefy.titlecase("")
     assert "" == casefy.titlecase(None)

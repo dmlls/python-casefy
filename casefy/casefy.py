@@ -159,8 +159,8 @@ def separatorcase(string: str, separator: str, keep_together: List[str] = None) 
         ""
         if (
             string[-1].isalnum()
-            or string[: -len(separator)] == separator
-            or string_conv[: -len(separator)] == separator
+            or not separator
+            or string_conv[-len(separator) :] == separator
         )
         else separator
     )

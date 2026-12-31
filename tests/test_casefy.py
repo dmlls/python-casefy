@@ -149,6 +149,9 @@ def main():
     assert "foo|bar|ids|v2" == casefy.separatorcase(
         "FooBarIDsV2", separator="|", keep_together=["IDs", "V2"]
     )
+    assert "foo/" == casefy.separatorcase("foo_", separator="/")
+    assert "/foo/" == casefy.separatorcase("_foo_", separator="/")
+    assert "foo#!" == casefy.separatorcase("foo.", separator="#!")
     assert "" == casefy.separatorcase("", separator="")
     assert "" == casefy.separatorcase(None, separator="")
 
